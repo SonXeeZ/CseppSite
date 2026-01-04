@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Csepp Cukrászműhely - Kezdőlap</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Csepp Cukrászműhely</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menü megnyitása">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Főoldal</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Kínálat</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html">Ajánlatkérés</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Tortáink</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Elérhetőség</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://facebook.com/teoldalad" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://instagram.com/teoldalad" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="animate-hero-title">Üdvözöljük a Csepp Cukrászműhelyben!</h1>
+            <p class="lead animate-hero-subtitle">Fedezze fel kézműves süteményeinket, tortáinkat és egyéb finomságainkat, melyek szeretettel készülnek.</p>
+            <a href="products.html" class="btn btn-lg btn-second-color">Kínálatunk felfedezése</a>
+    </div>
+    </section>
+
+    <!-- Bakery Intro Section -->
+    <section class="bakery-intro-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h5 class="text-second-color text-uppercase mb-3">Bemutatkozás</h5>
+                    <h1 class="display-4 fw-bold mb-4">Minden Csepp Szeretettel Készül</h1>
+                    <p class="mb-4" style="text-align: justify;">
+                        Szeretettel köszöntünk az oldalunkon! 
+                        Bemutatjuk a "Csepp" Cukrászműhelyt. A csepp elnevezést többféleképpen értelmezhetjük. Műhelyünk egy apró ékszerdoboz, süteményeink frissek, mint a harmat(csepp). 
+                        Minden szakmának megvan a maga szépsége, van aki a szakma iránti elhivatottsága miatt, van aki csak hobbiból dolgozik a cukrász iparban. 
+                    </p>
+                    <p class="mb-4" style="text-align: justify;">
+                        A mi esetünkben mindkét dolog érvényesült, a hobby iránti szenvedély szakmává alakult. 
+                        Megismerkedésünk napján kezdődött életünk utazása, az ötleteink és terveink megvalósítása pedig a végéhez ért.
+                    </p>
+                    <p class="mb-4" style="text-align: justify;">
+                        Szeretettel várunk mindenkit !
+                    </p>
+                    <p class="mb-4" style="font-weight: bold; font-size: 1.1rem; font-family: 'Poppins', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;" style="text-align: justify;">
+                        Gréta és Barbara
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="image-mosaic">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <img src="img/bakery.jpeg" class="img-fluid rounded shadow-sm w-100 mosaic-img mosaic-img-sm" alt="Cukrászda  1">
+                            </div>
+                            <div class="col-6">
+                                <img src="img/bakery2.jpg" class="img-fluid rounded shadow-sm w-100 mosaic-img mosaic-img-sm" alt="Cukrászda  2">
+                            </div>
+                            <div class="col-12">
+                                <img src="img/bakery3.jpg" class="img-fluid rounded shadow-sm w-100 mosaic-img mosaic-img-lg" alt="Kézműves sütemények">
+          </div>
+          </div>
+        </div>
+          </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Kínálatunk</h2>
+                <p class="lead text-muted">Ízelítő a termékeinkből. A teljes választékért látogasson el Kínálat oldalunkra!</p>
+            </div>
+
+            <div class="contact-details-card shadow">
+                <div class="row" id="random-products-container">
+                    <!-- A véletlenszerű termékek ide töltődnek be -->
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="products.html" class="btn btn-lg btn-outline-light">Teljes Kínálat Megtekintése</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: var(--text-light) !important; padding-top: 1.5rem; padding-bottom: 1.5rem;">
+        <div class="container">
+            <hr style="height: 1.5px; background-color: var(--third-color); border: none; opacity: 0.75; margin:0;">
+        </div>
+    </section>
+
+    <section class="social-media-section section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Kövess Minket Közösségi Oldalainkon!</h2>
+                <p class="lead text-muted">Ne maradj le legfrissebb alkotásainkról, kulisszatitkainkról és híreinkről!</p>
+            </div>
+            <div class="row justify-content-center align-items-start">
+                <div id="ig-card-column" class="col-lg-5 mb-4 mb-lg-0">
+                    <div class="card shadow-sm social-card h-100">
+                        <div class="social-embed-area" style="height: 400px; overflow: hidden; background: #fff;">
+                            <div class="igwrapper" style="background:#fff;position:relative;height:100%;max-height:100%;overflow-y:auto;width:100%;"><style>.igwrapper iframe{border:0;position:relative;z-index:2;width:100% !important;margin:0 auto !important;display:block !important;min-width:unset !important;max-width:unset !important;}.igwrapper a{display:none !important;}</style><script async src="https://www.instagram.com/embed.js"></script><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/csepp_cuki/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px auto !important; max-width:100%; min-width:326px; padding:0; width:calc(100% - 2px);"></blockquote></div>
+                        </div>
+                        <div class="card-body text-center d-flex flex-column">
+                            <h5 class="card-title fw-bold"><i class="bi bi-instagram me-2"></i>Instagram</h5>
+                            <p class="card-text flex-grow-1">Legfrissebb süteményeink, tortacsodáink és egyedi alkotásaink. Kukkants be műhelyünk mindennapjaiba!</p>
+                            <a href="https://www.instagram.com/csepp_cuki/" target="_blank" class="btn btn-outline-dark mt-auto">Irány az Instagram!</a>
+                        </div>
+                    </div>
+                </div>
+                <div id="fb-card-column" class="col-lg-5">
+                    <div class="card shadow-sm social-card h-100">
+                        <div class="social-embed-area" style="height: 400px; overflow: hidden;">
+                            <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100091329520743&tabs=timeline&width=500&height=400&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false&appId" height="400" style="border:none;overflow:hidden;width:100%;height:100%;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                        </div>
+                        <div class="card-body text-center d-flex flex-column">
+                            <h5 class="card-title fw-bold"><i class="bi bi-facebook me-2"></i>Facebook</h5>
+                            <p class="card-text flex-grow-1">Aktuális információk, események és minden, ami Csepp Cukrászműhely. Lépj kapcsolatba velünk Facebookon is!</p>
+                            <a href="https://www.facebook.com/profile.php?id=100091329520743" target="_blank" class="btn btn-outline-dark mt-auto">Irány a Facebook!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-3 mb-lg-0">
+                    <img src="img/bakery3.jpg" alt="Csepp Cukrászműhely" class="img-fluid rounded shadow-sm w-100">
+                </div>
+                <div class="col-lg-6">
+                    <h2>Mi vagyunk a Csepp Cukrászműhely</h2>
+                    <p class="lead">Ugorj be az egri műhelyünkbe egy finom sütiért vagy egy frissítő kávéra. Desszertjeinket elvitelre csomagoljuk, tortáink pedig előrendelésre készülnek – pont, ahogy neked a legkényelmesebb.</p>
+                    <p>Aktuális napi kínálatunkért keress minket telefonon, vagy kövess Facebook és Instagram oldalainkon!</p>
+                    <a href="contact.html" class="btn btn-second-color">Elérhetőségeink</a>
+              </div>
+            </div>
+          </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom text-light-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Elérhetőségek</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>3300 Eger, Vécseyvölgy u. 41</li>
+                        <li><i class="bi bi-telephone-fill me-2"></i>+36 30 892 0839</li>
+                        <li><i class="bi bi-telephone-fill me-2"></i>+36 20 270 0555</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i>cseppcuki@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Csepp Cukrászműhely</h5>
+                    <p>"Ahol minden csepp édesség egy csepp boldogság."</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/teoldalad" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com/teoldalad" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5>Nyitvatartás</h5>
+                    <ul class="list-unstyled">
+                        <li>Kedd - Szombat: 09:00 - 17:00</li>
+                        <li>Vasárnap: Zárva</li>
+                        <li>Hétfő: Zárva</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--third-color);">
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      var navbarShrink = function () {
+          const navbarCollapsible = document.body.querySelector('.navbar-custom');
+          if (!navbarCollapsible) {
+              return;
+          }
+          if (window.scrollY === 0) {
+              navbarCollapsible.classList.remove('navbar-shrink');
+          } else {
+              navbarCollapsible.classList.add('navbar-shrink');
+          }
+      };
+
+      
+      navbarShrink();
+
+      document.addEventListener('scroll', navbarShrink);
+
+      
+      const navbarToggler = document.body.querySelector('.navbar-toggler');
+      const responsiveNavItems = [].slice.call(
+          document.querySelectorAll('#navbarNav .nav-link')
+      );
+      responsiveNavItems.map(function (responsiveNavItem) {
+          responsiveNavItem.addEventListener('click', () => {
+              if (window.getComputedStyle(navbarToggler).display !== 'none') {
+                  navbarToggler.click();
+              }
+          });
+      });
+
+      document.addEventListener('click', function(event) {
+        var navbarCollapse = document.getElementById('navbarNav');
+            var isNavbarOpen = navbarCollapse.classList.contains('show');
+            var isClickInsideNavbar = navbarCollapse.contains(event.target);
+            var isTogglerButton = document.querySelector('.navbar-toggler').contains(event.target);
+
+            if (isNavbarOpen && !isClickInsideNavbar && !isTogglerButton) {
+                var bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: false
+                });
+                bsCollapse.hide();
+            }
+        });
+
+      function parseCSV(csvText) {
+        const lines = csvText.trim().split(/\r?\n/);
+        if (lines.length === 0) return [];
+
+        const headers = lines[0].split(',').map(header => {
+            let h = header.trim();
+            if (h.startsWith('"') && h.endsWith('"')) {
+                h = h.substring(1, h.length - 1);
+            }
+            return h.trim();
+        });
+        const products = [];
+
+        for (let i = 1; i < lines.length; i++) {
+          if (lines[i].trim() === '') continue;
+
+          const values = [];
+          let currentVal = '';
+          let inQuotes = false;
+          for (let j = 0; j < lines[i].length; j++) {
+            const char = lines[i][j];
+
+            if (char === '"') {
+                if (inQuotes && j + 1 < lines[i].length && lines[i][j+1] === '"') {
+                    currentVal += '"';
+                    j++; 
+                } else {
+                    inQuotes = !inQuotes;
+                }
+            } else if (char === ',' && !inQuotes) {
+              values.push(currentVal.trim());
+              currentVal = '';
+            } else {
+              currentVal += char;
+            }
+          }
+          values.push(currentVal.trim());
+
+          if (values.length === headers.length) {
+            const product = {};
+            headers.forEach((header, index) => {
+              let value = values[index];
+              if (value.startsWith('"') && value.endsWith('"')) {
+                value = value.substring(1, value.length - 1);
+              }
+              product[header] = value.replace(/""/g, '"');
+            });
+            products.push(product);
+          } else {
+            console.warn(`CSV Parse (Index): Skipping line ${i + 1} due to incorrect number of values. Expected ${headers.length}, got ${values.length}. Line: "${lines[i]}"`);
+          }
+        }
+        return products;
+      }
+
+      function slugify(text) {
+        return text.toString().toLowerCase()
+          .replace(/\s+/g, '-')           
+          .replace(/[^\w\-]+/g, '')       
+          .replace(/\-\-+/g, '-')         
+          .replace(/^-+/, '')             
+          .replace(/-+$/, '');            
+      }
+      
+      function adjustLabelFontSize(label) {
+        let maxFont = 1.1; 
+        let minFont = 0.8; 
+        label.style.fontSize = maxFont + 'rem';
+        while (label.scrollWidth > label.offsetWidth && parseFloat(label.style.fontSize) > minFont) {
+          label.style.fontSize = (parseFloat(label.style.fontSize) - 0.05) + 'rem';
+        }
+      }
+
+      // Load random products
+      document.addEventListener('DOMContentLoaded', function() {
+        const randomProductsContainer = document.getElementById('random-products-container');
+        if (!randomProductsContainer) {
+          console.error('Random products container not found on index.html!');
+          return;
+        }
+
+        fetch('products.csv')
+          .then(response => {
+            if (!response.ok) {
+              throw new Error(`Network response was not ok for products.csv: ${response.statusText}`);
+            }
+            return response.text();
+          })
+          .then(csvText => {
+            const allProducts = parseCSV(csvText);
+            if (allProducts.length === 0) {
+                randomProductsContainer.innerHTML = '<p class="text-center text-muted">Jelenleg nincsenek megjeleníthető termékek az ízelítőhöz.</p>';
+                return;
+            }
+
+            const shuffledProducts = allProducts.sort(() => 0.5 - Math.random());
+            const selectedProducts = shuffledProducts.slice(0, 4);
+
+            randomProductsContainer.innerHTML = ''; 
+
+            selectedProducts.forEach(product => {
+              if (!product.nev || !product.kep_url || !product.allergenek || product.ar === undefined) {
+                console.warn('index.html: Skipping product for random display due to missing critical data:', product);
+                return; 
+              }
+              
+              const imageUrl = product.kep_url && product.kep_url.trim() !== "" ? product.kep_url : 'img/placeholder-suti.jpg';
+              const imageAlt = product.kep_alt_szoveg && product.kep_alt_szoveg.trim() !== "" ? product.kep_alt_szoveg : product.nev;
+              const allergenInfo = product.allergenek;
+
+              let priceHtml = 'Érdeklődni telefonon.';
+              if (product.ar && product.ar.trim() !== '') {
+                if (product.ar_egyseg && product.ar_egyseg.trim() !== '') {
+                  priceHtml = `${product.ar} Ft.- / ${product.ar_egyseg}`;
+                } else {
+                  priceHtml = `${product.ar} Ft.-`;
+                }
+              }
+
+              let extraDecorPriceHtml = '';
+              if (product.ar_diszitessel === 'tarte') {
+                  extraDecorPriceHtml = `<p class="mb-2" style="font-size: 0.9rem; color: #000 !important; font-weight: bold; line-height: 1.4;">Szív alak: 1250 Ft.-<br>Gömb alak: 1450 Ft.-</p>`;
+              } else if (product.ar_diszitessel && product.ar_diszitessel.startsWith('kg_price:')) {
+                  const kgPrice = product.ar_diszitessel.split(':')[1];
+                  extraDecorPriceHtml = `<p class="mb-2" style="font-size: 0.9rem; color: #000 !important; font-weight: bold;">vagy ${kgPrice} Ft.- / kg</p>`;
+              } else if (product.ar_diszitessel && product.ar_diszitessel.trim() !== '' && !isNaN(product.ar_diszitessel) && !isNaN(product.ar)) {
+                  const extraCost = parseInt(product.ar_diszitessel) - parseInt(product.ar);
+                  if (extraCost > 0) {
+                      extraDecorPriceHtml = `<p class="mb-2" style="font-size: 0.9rem; color: #000 !important; font-weight: bold;">Egyedi díszítés: +${extraCost} Ft.-</p>`;
+                  }
+              }
+
+              const cardHtml = `
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="${imageUrl}" alt="${imageAlt}" class="img-fluid">
+                                <div class="front-label-main-page" style="background-color: rgba(255, 255, 255, 0.9);">${product.nev}</div>
+                            </div>
+                            <div class="flip-card-back d-flex flex-column align-items-center p-3" style="background-image: url('${imageUrl}'); background-size: cover; background-position: center; background-color: rgba(255, 223, 249, 0.85);">
+                                <h5 class="mb-3 fw-bold fs-5" style="color: var(--text-dark); margin-top: 0.5rem;">${product.nev}</h5>
+                                <hr style="border-color: var(--text-dark); width: 80%; margin-top: 0.1rem; margin-bottom: 0.5rem;">
+                                <div class="text-center" style="flex-grow: 1;">
+                                    <h6 class="fw-bold allergen-title" style="color: #f33299 !important; text-shadow: 1px 1px 3px rgba(0,0,0,0.5) !important; margin-bottom: 0.25rem;">Allergének</h6>
+                                    <p class="mb-2" style="color: #000000 !important; font-size: 0.9rem;">${allergenInfo}</p>
+                                    ${extraDecorPriceHtml}
+                                </div>
+                                <hr style="border-color: var(--text-dark); width: 80%; margin-top: 0.1rem; margin-bottom: 0.5rem;">
+                                <p class="fw-bold mt-auto" style="color: var(--text-dark); margin-bottom: 0.5rem; font-size: 1rem;">${priceHtml}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              `;
+              randomProductsContainer.innerHTML += cardHtml;
+            });
+            document.querySelectorAll('#random-products-container .front-label-main-page').forEach(adjustLabelFontSize);
+
+          })
+          .catch(error => {
+            console.error('Error fetching or parsing products.csv for random display:', error);
+            randomProductsContainer.innerHTML = '<p class="text-center text-danger">Hiba történt a termék-ízelítő betöltése közben.</p>';
+          });
+      });
+    </script>
+</body>
+</html>

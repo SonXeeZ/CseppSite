@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajánlatkérés - Csepp Cukrászműhely</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Csepp Cukrászműhely</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menü megnyitása">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                  <li class="nav-item"><a class="nav-link" href="index.html">Főoldal</a></li>
+                  <!-- <li class="nav-item"><a class="nav-link" href="about.html">Rólunk</a></li> -->
+                  <li class="nav-item"><a class="nav-link" href="products.html">Kínálat</a></li>
+                  <li class="nav-item"><a class="nav-link active" aria-current="page" href="order.html">Ajánlatkérés</a></li>
+                  <li class="nav-item"><a class="nav-link" href="gallery.html">Tortáink</a></li>
+                  <li class="nav-item"><a class="nav-link" href="contact.html">Elérhetőség</a></li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="https://facebook.com/teoldalad" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="https://instagram.com/teoldalad" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                  </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container section-padding">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="fw-bold text-first-color">Egyedi Ajánlatkérés</h2>
+                <p class="lead text-muted">Van egy különleges elképzelésed? Töltsd ki űrlapunkat, vagy vedd fel velünk a kapcsolatot!</p>
+            </div>
+        </div>
+        
+        <div class="row align-items-center mb-5">
+          <div class="col-md-6 text-center text-md-start">
+            <h3 class="fw-bold text-second-color mb-3">Rendelés Leadás</h3>
+            <p class="text-muted">Egyedi tortát szeretnél, vagy más finomsággal van különleges elképzelésed? Töltsd ki az ajánlatkérő űrlapunkat, és az e-mail beküldését követően telefonon fogunk keresni a részletekkel. Ha inkább szóban egyeztetnél, keress minket bizalommal elérhetőségeinken!</p>
+            <!-- Button to trigger modal -->
+            <button type="button" class="btn btn-second-color" data-bs-toggle="modal" data-bs-target="#orderFormModal">
+              Űrlap Kitöltése
+            </button>
+          </div>
+          <div class="col-md-6 text-center mt-4 mt-md-0">
+            <img src="img/tempsuti.jpg" alt="Ajánlatkéréshez kép" class="img-fluid rounded shadow-lg">
+          </div>
+        </div>
+        
+        <div class="row align-items-center flex-md-row-reverse mb-5">
+          <div class="col-md-6 text-center text-md-start">
+            <h3 class="fw-bold text-second-color mb-3">Fontos Tudnivalók</h3>
+            <ul class="list-unstyled text-muted" style="padding-left: 0;">
+                <li class="mb-2"><i class="bi bi-cake2 me-2 text-second-color"></i><strong>Torták:</strong> Kizárólag előrendelésre készítjük őket.</li>
+                <li class="mb-2"><i class="bi bi-box-seam me-2 text-second-color"></i><strong>Desszertek:</strong> A műhelyben lévő aktuális kínálatból elvitelre vásárolhatsz. A napi választékról érdeklődj bátran telefonon, vagy nézz szét a Facebook és Instagram oldalainkon!</li>
+                <li class="mb-2"><i class="bi bi-telephone me-2 text-second-color"></i><strong>Egyéb kérdésed van?</strong> Keress minket bizalommal!</li>
+            </ul>
+            <a href="contact.html" class="btn btn-outline-dark mt-3">Kapcsolatfelvétel</a>
+          </div>
+          <div class="col-md-6 text-center mt-4 mt-md-0">
+            <img src="img/tempsuti.jpg" alt="További információk" class="img-fluid rounded shadow-lg">
+          </div>
+        </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div class="modal fade" id="orderFormModal" tabindex="-1" aria-labelledby="orderFormModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div style="background-color: var(--first-color); padding: 8px; border-radius: 0.3rem; width: 100%; box-sizing: border-box;">
+          <div class="modal-content" style="border: none;">
+            <div class="modal-header">
+              <h5 class="modal-title" id="orderFormModalLabel">Egyedi Ajánlatkérés
+                <i class="bi bi-info-circle-fill ms-2" 
+                   tabindex="0" 
+                   data-bs-toggle="popover" 
+                   data-bs-trigger="hover focus" 
+                   data-bs-placement="top" 
+                   data-bs-html="true"
+                   title="Rendelés Menete"
+                   data-bs-content="A 'Rendelés Leadása' gombra kattintva megnyílik az Ön alapértelmezett levelezőprogramja az előtöltött adatokkal.<br>Kérjük, onnan küldje el nekünk az ajánlatkérést.<br><br>A rendelés leadást követően a megadott telefonszámon fogjuk önt keresni.<br><br>Ha problémába ütközik, vagy más módon szeretne rendelni, keresse fel az <a href='contact.html'>elérhetőségeinket</a>.">
+                </i>
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form id="ajanlatkeroUrlap">
+                <div class="mb-3">
+                  <label for="contactName" class="form-label">Név <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="contactName" required>
+                </div>
+                <div class="mb-3">
+                  <label for="contactPhone" class="form-label">Telefonszám <span class="text-danger">*</span></label>
+                  <input type="tel" class="form-control" id="contactPhone" required>
+                </div>
+                <div class="mb-3">
+                  <label for="contactEmail" class="form-label">Email cím <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="contactEmail" required>
+                </div>
+                <div class="mb-3">
+                  <label for="orderDetails" class="form-label">Rendelés Leírása <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="orderDetails" rows="5" required></textarea>
+                </div>
+                <div class="mb-3">
+                  <label for="captchaQuestion" class="form-label">Ellenőrző kérdés: <span id="mathQuestion"></span></label>
+                  <input type="number" class="form-control" id="captchaAnswer" placeholder="Válasz" required>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Mégse</button>
+              <button type="button" class="btn btn-second-color" id="submitOrderBtn">Rendelés Leadása</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom text-light-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5>Elérhetőségek</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>1234 Eger, Süti utca 1. (placeholder)</li>
+                        <li><i class="bi bi-telephone-fill me-2"></i>+36 20 123 4567 (placeholder)</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i>info@cseppcukraszmuhely.hu (placeholder)</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Csepp Cukrászműhely</h5>
+                    <p>"Ahol minden csepp édesség egy csepp boldogság."</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/teoldalad" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com/teoldalad" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5>Nyitvatartás</h5>
+                    <ul class="list-unstyled">
+                        <li>Kedd - Szombat: 09:00 - 17:00</li>
+                        <li>Vasárnap: Zárva</li>
+                        <li>Hétfő: Zárva</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--third-color);">
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      var navbarShrink = function () {
+          const navbarCollapsible = document.body.querySelector('.navbar-custom');
+          if (!navbarCollapsible) { return; }
+          if (window.scrollY === 0) {
+              navbarCollapsible.classList.remove('navbar-shrink');
+          } else {
+              navbarCollapsible.classList.add('navbar-shrink');
+          }
+      };
+      navbarShrink();
+      document.addEventListener('scroll', navbarShrink);
+      const navbarToggler = document.body.querySelector('.navbar-toggler');
+      const responsiveNavItems = [].slice.call(
+          document.querySelectorAll('#navbarNav .nav-link')
+      );
+      responsiveNavItems.map(function (responsiveNavItem) {
+          responsiveNavItem.addEventListener('click', () => {
+              if (window.getComputedStyle(navbarToggler).display !== 'none') {
+                  navbarToggler.click();
+              }
+          });
+      });
+      document.addEventListener('click', function(event) {
+            var navbarCollapse = document.getElementById('navbarNav');
+            var isNavbarOpen = navbarCollapse.classList.contains('show');
+            var isClickInsideNavbar = navbarCollapse.contains(event.target);
+            var isTogglerButton = document.querySelector('.navbar-toggler'); // Check if toggler itself is clicked
+            if (isNavbarOpen && !isClickInsideNavbar && !toggler.contains(event.target) && event.target !== navbarToggler ) { // Ensure toggler click doesn't close it
+                var bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: false
+                });
+                bsCollapse.hide();
+            }
+      });
+
+      // Order Form Modal Logic
+      const mathQuestionSpan = document.getElementById('mathQuestion');
+      const captchaAnswerInput = document.getElementById('captchaAnswer');
+      let correctAnswer = 0;
+
+      function generateMathQuestion() {
+        const num1 = Math.floor(Math.random() * 10) + 1;
+        const num2 = Math.floor(Math.random() * 10) + 1;
+        correctAnswer = num1 + num2;
+        if(mathQuestionSpan) {
+            mathQuestionSpan.textContent = `Mennyi ${num1} + ${num2}?`;
+        }
+      }
+
+      const orderModalElement = document.getElementById('orderFormModal');
+      if (orderModalElement) {
+        orderModalElement.addEventListener('show.bs.modal', function () {
+          generateMathQuestion();
+          if(captchaAnswerInput) captchaAnswerInput.value = ''; // Clear previous answer
+        });
+      }
+
+      const submitOrderBtn = document.getElementById('submitOrderBtn');
+      if (submitOrderBtn) {
+        submitOrderBtn.addEventListener('click', function() {
+          const name = document.getElementById('contactName').value;
+          const phone = document.getElementById('contactPhone').value;
+          const email = document.getElementById('contactEmail').value;
+          const details = document.getElementById('orderDetails').value;
+          const userAnswer = parseInt(captchaAnswerInput.value, 10);
+
+          if (!name || !phone || !email || !details || !captchaAnswerInput.value) {
+            alert('Kérjük, töltse ki az összes kötelező mezőt, beleértve az ellenőrző kérdésre adott választ is!');
+            return;
+          }
+
+          if (userAnswer !== correctAnswer) {
+            alert('Hibás válasz az ellenőrző kérdésre. Kérjük, próbálja újra!');
+            generateMathQuestion(); 
+            captchaAnswerInput.value = '';
+            return;
+          }
+
+          const subject = encodeURIComponent('Új ajánlatkérés: ' + name);
+          const body = encodeURIComponent(
+            'Név: ' + name + '\n' +
+            'Telefonszám: ' + phone + '\n' +
+            'Email: ' + email + '\n\n' +
+            'Rendelés leírása:\n' + details
+          );
+          const mailtoLink = 'mailto:sonxeez@gmail.com?subject=' + subject + '&body=' + body;
+          window.location.href = mailtoLink;
+
+          // var orderModal = bootstrap.Modal.getInstance(document.getElementById('orderFormModal'));
+          // orderModal.hide();
+        });
+      }
+
+      var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+      var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+        return new bootstrap.Popover(popoverTriggerEl)
+      });
+    </script>
+</body>
+</html>

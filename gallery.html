@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tortáink - Csepp Cukrászműhely</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        #imageModal .modal-dialog {
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+        #imageModal .modal-content {
+            background-color: transparent;
+            border: none;
+        }
+        #imageModal .modal-body {
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #imageModal img {
+            max-height: 85vh;
+            width: auto;
+            object-fit: contain;
+        }
+        #imageModal .btn-close {
+            position: absolute;
+            top: -1.5rem;
+            right: -0.5rem;
+            z-index: 20;
+            background-color: white;
+            border-radius: 50%;
+            padding: 0.5em;
+            opacity: 1;
+        }
+        @media (max-width: 768px) {
+            #imageModal .btn-close {
+                top: 0rem;
+                right: 0rem;
+            }
+        }
+
+        /* Responsive gallery layout */
+        @media (max-width: 767.98px) {
+            #swiper-section, #gallery-toggle-section {
+                display: none;
+            }
+            #galleryCollapse {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Csepp Cukrászműhely</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menü megnyitása">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                  <li class="nav-item"><a class="nav-link" href="index.html">Főoldal</a></li>
+                  <li class="nav-item"><a class="nav-link" href="products.html">Kínálat</a></li>
+                  <li class="nav-item"><a class="nav-link" href="order.html">Ajánlatkérés</a></li>
+                  <li class="nav-item"><a class="nav-link active" aria-current="page" href="gallery.html">Tortáink</a></li>
+                  <li class="nav-item"><a class="nav-link" href="contact.html">Elérhetőség</a></li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="https://facebook.com/teoldalad" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="https://instagram.com/teoldalad" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                  </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container section-padding">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h2 class="fw-bold text-first-color">Tortáink Galériája</h2>
+                <p class="lead text-muted">Vess egy pillantást korábbi munkáinkra!</p>
+            </div>
+        </div>
+
+        <div class="contact-details-card shadow mb-5" id="swiper-section">
+            <h3 class="text-center mb-4 text-light-custom">Csepp Cukrászműhely alkotásai</h3>
+            <!-- Swiper -->
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper" id="swiper-wrapper">
+                    <!-- Képek ide lesznek betöltve dinamikusan -->
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5" id="gallery-toggle-section">
+            <button class="btn btn-outline-dark btn-lg" type="button" data-bs-toggle="collapse" data-bs-target="#galleryCollapse" aria-expanded="false" aria-controls="galleryCollapse" id="gallery-toggle-btn">
+                Teljes Galéria Megtekintése<i class="bi bi-chevron-down"></i>
+            </button>
+        </div>
+
+        <div class="collapse" id="galleryCollapse">
+            <div id="gallery-grid" class="row mt-4">
+                <!-- Képrács ide lesz betöltve dinamikusan -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body position-relative">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Bezárás"></button>
+                    <img src="" class="img-fluid" id="modalImage" alt="Nagyított galéria kép">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom text-light-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Elérhetőségek</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>3300 Eger, Vécseyvölgy u. 41</li>
+                        <li><i class="bi bi-telephone-fill me-2"></i>+36 30 892 0839</li>
+                        <li><i class="bi bi-telephone-fill me-2"></i>+36 20 270 0555</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i>cseppcuki@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Csepp Cukrászműhely</h5>
+                    <p>"Ahol minden csepp édesség egy csepp boldogság."</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/teoldalad" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com/teoldalad" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5>Nyitvatartás</h5>
+                    <ul class="list-unstyled">
+                        <li>Kedd - Szombat: 09:00 - 17:00</li>
+                        <li>Vasárnap: Zárva</li>
+                        <li>Hétfő: Zárva</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--third-color);">
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      // Navbar shrink function & mobile collapse (from index.html)
+      var navbarShrink = function () {
+          const navbarCollapsible = document.body.querySelector('.navbar-custom');
+          if (!navbarCollapsible) { return; }
+          if (window.scrollY === 0) {
+              navbarCollapsible.classList.remove('navbar-shrink');
+          } else {
+              navbarCollapsible.classList.add('navbar-shrink');
+          }
+      };
+      navbarShrink();
+      document.addEventListener('scroll', navbarShrink);
+      const navbarToggler = document.body.querySelector('.navbar-toggler');
+      const responsiveNavItems = [].slice.call(
+          document.querySelectorAll('#navbarNav .nav-link')
+      );
+      responsiveNavItems.map(function (responsiveNavItem) {
+          responsiveNavItem.addEventListener('click', () => {
+              if (window.getComputedStyle(navbarToggler).display !== 'none') {
+                  navbarToggler.click();
+              }
+          });
+      });
+      document.addEventListener('click', function(event) {
+            var navbarCollapse = document.getElementById('navbarNav');
+            var isNavbarOpen = navbarCollapse.classList.contains('show');
+            var isClickInsideNavbar = navbarCollapse.contains(event.target);
+            var isTogglerButton = document.querySelector('.navbar-toggler');
+            if (isNavbarOpen && !isClickInsideNavbar && !isTogglerButton.contains(event.target) && event.target !== navbarToggler ) {
+                var bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: false
+                });
+                bsCollapse.hide();
+            }
+      });
+
+      // Galéria szkript
+      document.addEventListener('DOMContentLoaded', function () {
+            const swiperWrapper = document.getElementById('swiper-wrapper');
+            const galleryGrid = document.getElementById('gallery-grid');
+
+            fetch('gallery.csv')
+                .then(response => response.text())
+                .then(data => {
+                    const rows = data.trim().split('\n').slice(1);
+                    if (rows.length === 0) return;
+
+                    // A képrácsot az új, modális működéssel töltjük fel
+                    rows.forEach(row => {
+                        const [path, description] = row.split(';');
+                        const gridItem = document.createElement('div');
+                        gridItem.classList.add('col-lg-3', 'col-md-4', 'col-6', 'mb-4');
+                        gridItem.innerHTML = `
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="${path}" data-img-alt="${description}">
+                                <img src="${path}" alt="${description}" class="img-fluid img-thumbnail">
+                            </a>`;
+                        galleryGrid.appendChild(gridItem);
+                    });
+
+                    // A Swiperhez "megtöbbszörözzük" a diákat, ha kevés van
+                    let swiperSlidesData = [...rows];
+                    if (rows.length > 0 && rows.length < 5) {
+                        while (swiperSlidesData.length < 5) {
+                            swiperSlidesData = swiperSlidesData.concat(rows);
+                        }
+                    }
+
+                    // Swiper feltöltése a (potenciálisan duplikált) diákkal
+                    swiperSlidesData.forEach(row => {
+                        const [path, description] = row.split(';');
+                        const swiperSlide = document.createElement('div');
+                        swiperSlide.classList.add('swiper-slide');
+                        swiperSlide.innerHTML = `<img src="${path}" alt="${description}" />`;
+                        swiperWrapper.appendChild(swiperSlide);
+                    });
+
+
+                    // Swiper inicializálása
+                    var swiper = new Swiper(".mySwiper", {
+                        effect: "coverflow",
+                        grabCursor: true,
+                        centeredSlides: true,
+                        slidesPerView: 3,
+                        loop: true,
+                        autoplay: {
+                            delay: 2500,
+                            disableOnInteraction: false,
+                        },
+                        coverflowEffect: {
+                            rotate: 50,
+                            stretch: 0,
+                            depth: 100,
+                            modifier: 1,
+                            slideShadows: true,
+                        },
+                        navigation: {
+                            nextEl: ".swiper-button-next",
+                            prevEl: ".swiper-button-prev",
+                        },
+                    });
+                })
+                .catch(error => console.error('Hiba a galéria betöltése közben:', error));
+        });
+
+      const imageModal = document.getElementById('imageModal');
+      if (imageModal) {
+          imageModal.addEventListener('show.bs.modal', function (event) {
+              const triggerElement = event.relatedTarget;
+              const imageSrc = triggerElement.getAttribute('data-img-src');
+              const imageAlt = triggerElement.getAttribute('data-img-alt');
+              const modalImage = imageModal.querySelector('#modalImage');
+              modalImage.src = imageSrc;
+              modalImage.alt = imageAlt;
+          });
+      }
+    
+      const galleryCollapseElement = document.getElementById('galleryCollapse');
+      const galleryToggleButton = document.getElementById('gallery-toggle-btn');
+
+      if (galleryCollapseElement && galleryToggleButton) {
+          galleryCollapseElement.addEventListener('show.bs.collapse', function () {
+              galleryToggleButton.innerHTML = 'Galéria elrejtése <i class="bi bi-chevron-up"></i>';
+          });
+
+          galleryCollapseElement.addEventListener('hide.bs.collapse', function () {
+              galleryToggleButton.innerHTML = 'Teljes Galéria Megtekintése <i class="bi bi-chevron-down"></i>';
+          });
+      }
+    </script>
+</body>
+</html> 

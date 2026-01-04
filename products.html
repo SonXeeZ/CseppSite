@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kínálatunk - Csepp Cukrászműhely</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .filter-btn {
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .filter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .filter-btn.btn-outline-primary {
+            --bs-btn-color: #D63384;
+            --bs-btn-border-color: #D63384;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: #D63384;
+            --bs-btn-hover-border-color: #D63384;
+            --bs-btn-active-color: #fff;
+            --bs-btn-active-bg: #D63384;
+            --bs-btn-active-border-color: #D63384;
+            --bs-btn-disabled-color: #D63384;
+            --bs-btn-disabled-border-color: #D63384;
+        }
+
+        .btn-animated-border {
+          position: relative;
+          z-index: 1;
+          overflow: hidden;
+        }
+
+        .btn-animated-border.btn-outline-primary:hover {
+            color: #fff;
+            background-color: transparent;
+        }
+
+        .btn-animated-border::before {
+          content: "";
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: conic-gradient(from 0deg, #D63384, #FFD700, #D63384);
+          animation: rotate 4s linear infinite;
+          z-index: -2;
+        }
+
+        .btn-animated-border::after {
+          content: "";
+          position: absolute;
+          inset: 2px;
+          background: #0f1021;
+          border-radius: inherit;
+          z-index: -1;
+          transition: background 0.2s ease-in-out;
+        }
+
+        .btn-animated-border:hover::after {
+            background: var(--bs-btn-hover-bg);
+        }
+
+        @keyframes rotate {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Csepp Cukrászműhely</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menü megnyitása">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                  <li class="nav-item"><a class="nav-link" href="index.html">Főoldal</a></li>
+                  <!-- <li class="nav-item"><a class="nav-link" href="about.html">Rólunk</a></li> -->
+                  <li class="nav-item"><a class="nav-link active" aria-current="page" href="products.html">Kínálat</a></li>
+                  <li class="nav-item"><a class="nav-link" href="order.html">Ajánlatkérés</a></li>
+                  <li class="nav-item"><a class="nav-link" href="gallery.html">Tortáink</a></li>
+                  <li class="nav-item"><a class="nav-link" href="contact.html">Elérhetőség</a></li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="https://facebook.com/teoldalad" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="https://instagram.com/teoldalad" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                  </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container section-padding">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h2 class="fw-bold text-first-color">Kínálatunk</h2>
+                 <p class="lead text-muted">Fedezze fel kézműves süteményeink, tortáink és egyéb finomságaink teljes választékát!</p>
+            </div>
+        </div>
+        <div class="contact-details-card shadow">
+            <div class="row mb-4">
+                <div class="col-12 text-center" id="category-filters">
+                    <!-- A kategória szűrő gombok helye -->
+                </div>
+            </div>
+            <div class="row" id="products-container">
+              <!--  -->
+            </div>
+            <div class="row mt-4 pt-3"> 
+                <div class="col-12">
+                    <nav aria-label="Termékoldalak">
+                        <ul class="pagination justify-content-center" id="pagination-controls">
+                            <!--  -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom text-light-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Elérhetőségek</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>3300 Eger, Vécseyvölgy u. 41</li>
+                        <li><i class="bi bi-telephone-fill me-2"></i>+36 30 892 0839</li>
+                        <li><i class="bi bi-telephone-fill me-2"></i>+36 20 270 0555</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i>cseppcuki@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Csepp Cukrászműhely</h5>
+                    <p>"Ahol minden csepp édesség egy csepp boldogság."</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/teoldalad" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com/teoldalad" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5>Nyitvatartás</h5>
+                    <ul class="list-unstyled">
+                        <li>Kedd - Szombat: 09:00 - 17:00</li>
+                        <li>Vasárnap: Zárva</li>
+                        <li>Hétfő: Zárva</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--third-color);">
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      var navbarShrink = function () {
+          const navbarCollapsible = document.body.querySelector('.navbar-custom');
+          if (!navbarCollapsible) {
+              return;
+          }
+          if (window.scrollY === 0) {
+              navbarCollapsible.classList.remove('navbar-shrink');
+          } else {
+              navbarCollapsible.classList.add('navbar-shrink');
+          }
+      };
+      navbarShrink();
+      document.addEventListener('scroll', navbarShrink);
+      const navbarToggler = document.body.querySelector('.navbar-toggler');
+      const responsiveNavItems = [].slice.call(
+          document.querySelectorAll('#navbarNav .nav-link')
+      );
+      responsiveNavItems.map(function (responsiveNavItem) {
+          responsiveNavItem.addEventListener('click', () => {
+              if (window.getComputedStyle(navbarToggler).display !== 'none') {
+                  navbarToggler.click();
+              }
+          });
+      });
+      document.addEventListener('click', function(event) {
+            var navbarCollapse = document.getElementById('navbarNav');
+            var isNavbarOpen = navbarCollapse.classList.contains('show');
+            var isClickInsideNavbar = navbarCollapse.contains(event.target);
+            var isTogglerButton = document.querySelector('.navbar-toggler');
+            if (isNavbarOpen && !isClickInsideNavbar && !isTogglerButton.contains(event.target) && event.target !== navbarToggler ) {
+                var bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                    toggle: false
+                });
+                bsCollapse.hide();
+            }
+      });
+
+      function parseCSV(csvText) {
+        const lines = csvText.trim().split(/\r?\n/);
+        if (lines.length === 0) return [];
+        const headers = lines[0].split(',').map(header => {
+            let h = header.trim();
+            if (h.startsWith('"') && h.endsWith('"')) {
+                h = h.substring(1, h.length - 1);
+            }
+            return h.trim();
+        });
+        const products = [];
+        for (let i = 1; i < lines.length; i++) {
+          if (lines[i].trim() === '') continue;
+          const values = [];
+          let currentVal = '';
+          let inQuotes = false;
+          for (let j = 0; j < lines[i].length; j++) {
+            const char = lines[i][j];
+            if (char === '"') {
+                if (inQuotes && j + 1 < lines[i].length && lines[i][j+1] === '"') {
+                    currentVal += '"';
+                    j++; 
+                } else {
+                    inQuotes = !inQuotes;
+                }
+            } else if (char === ',' && !inQuotes) {
+              values.push(currentVal.trim());
+              currentVal = '';
+            } else {
+              currentVal += char;
+            }
+          }
+          values.push(currentVal.trim());
+          if (values.length === headers.length) {
+            const product = {};
+            headers.forEach((header, index) => {
+              let value = values[index];
+              if (value.startsWith('"') && value.endsWith('"')) {
+                value = value.substring(1, value.length - 1);
+              }
+              product[header] = value.replace(/""/g, '"');
+            });
+            products.push(product);
+          } else {
+            console.warn(`CSV Parse (Products): Skipping line ${i + 1}. Expected ${headers.length} values, got ${values.length}. Line: "${lines[i]}"`);
+          }
+        }
+        return products;
+      }
+
+      function slugify(text) {
+        return text.toString().toLowerCase()
+          .replace(/\s+/g, '-')
+          .replace(/[^\w\-]+/g, '')
+          .replace(/\-\-+/g, '-')
+          .replace(/^-+/, '')
+          .replace(/-+$/, '');
+      }
+
+      function adjustLabelFontSize(label) {
+        let parent = label.parentElement;
+        let maxFont = 1.7; 
+        let minFont = 1.0; 
+        label.style.fontSize = maxFont + 'rem';
+        while (label.scrollWidth > label.offsetWidth && parseFloat(label.style.fontSize) > minFont) {
+          label.style.fontSize = (parseFloat(label.style.fontSize) - 0.05) + 'rem';
+        }
+      }
+
+      const productsContainer = document.getElementById('products-container');
+      const paginationControls = document.getElementById('pagination-controls');
+      let allProductsData = []; 
+      let filteredProductsData = [];
+      let currentPage = 1;
+      const itemsPerPage = 12;
+
+      function displayPage(page) {
+        currentPage = page;
+        productsContainer.innerHTML = ''; 
+        
+        const startIndex = (page - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const paginatedItems = filteredProductsData.slice(startIndex, endIndex);
+
+        if (paginatedItems.length === 0) {
+             productsContainer.innerHTML = '<div class="col-12"><p class="text-center text-muted">Jelenleg nincsenek a feltételeknek megfelelő termékek.</p></div>';
+             updatePaginationUI(); // Hogy a lapozó eltűnjön, ha nincs találat
+             return;
+        }
+
+        paginatedItems.forEach(product => {
+          if (!product.nev || !product.kep_url || !product.allergenek || product.ar === undefined) {
+            console.warn('products.html: Skipping product due to missing critical data:', product);
+            return; 
+          }
+          const imageUrl = product.kep_url && product.kep_url.trim() !== "" ? product.kep_url : 'img/placeholder-suti.jpg';
+          const imageAlt = product.kep_alt_szoveg && product.kep_alt_szoveg.trim() !== "" ? product.kep_alt_szoveg : product.nev;
+          const productSlug = slugify(product.nev);
+          const allergenInfo = product.allergenek;
+
+          let priceHtml = 'Érdeklődni telefonon.';
+          if (product.ar && product.ar.trim() !== '') {
+            if (product.ar_egyseg && product.ar_egyseg.trim() !== '') {
+              priceHtml = `${product.ar} Ft.- / ${product.ar_egyseg}`;
+            } else {
+              priceHtml = `${product.ar} Ft.-`;
+            }
+          }
+
+          let extraDecorPriceHtml = '';
+          if (product.ar_diszitessel === 'tarte') {
+              extraDecorPriceHtml = `<p class="mb-2" style="font-size: 0.9rem; color: #000 !important; font-weight: bold; line-height: 1.4;">Szív alak: 1250 Ft.-<br>Gömb alak: 1450 Ft.-</p>`;
+          } else if (product.ar_diszitessel && product.ar_diszitessel.startsWith('kg_price:')) {
+              const kgPrice = product.ar_diszitessel.split(':')[1];
+              extraDecorPriceHtml = `<p class="mb-2" style="font-size: 0.9rem; color: #000 !important; font-weight: bold;">vagy ${kgPrice} Ft.- / kg</p>`;
+          } else if (product.ar_diszitessel && product.ar_diszitessel.trim() !== '' && !isNaN(product.ar_diszitessel) && !isNaN(product.ar)) {
+              const extraCost = parseInt(product.ar_diszitessel) - parseInt(product.ar);
+              if (extraCost > 0) {
+                  extraDecorPriceHtml = `<p class="mb-2" style="font-size: 0.9rem; color: #000 !important; font-weight: bold;">Egyedi díszítés: +${extraCost} Ft.-</p>`;
+              }
+          }
+
+          const cardHtml = `
+            <div class="col-md-4 col-lg-3 mb-4" id="${productSlug}">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="${imageUrl}" alt="${imageAlt}" class="img-fluid">
+                            <div class="front-label-main-page" style="background-color: rgba(255, 255, 255, 0.9);">${product.nev}</div>
+                        </div>
+                        <div class="flip-card-back d-flex flex-column align-items-center p-3" style="background-image: url('${imageUrl}'); background-size: cover; background-position: center; background-color: rgba(255, 223, 249, 0.85);">
+                            <h5 class="mb-3 fw-bold fs-5" style="color: var(--text-dark); margin-top: 0.5rem;">${product.nev}</h5>
+                            <hr style="border-color: var(--text-dark); width: 80%; margin-top: 0.1rem; margin-bottom: 0.5rem;">
+                            <div class="text-center" style="flex-grow: 1;">
+                                <h6 class="fw-bold" style="color: #f33299 !important; text-shadow: 1px 1px 3px rgba(0,0,0,0.5) !important; margin-bottom: 0.25rem;">Allergének</h6>
+                                <p class="mb-2" style="color: #000000 !important; font-size: 0.9rem;">${allergenInfo}</p>
+                                ${extraDecorPriceHtml}
+                            </div>
+                            <hr style="border-color: var(--text-dark); width: 80%; margin-top: 0.1rem; margin-bottom: 0.5rem;">
+                            <p class="fw-bold mt-auto" style="color: var(--text-dark); margin-bottom: 0.5rem; font-size: 1rem;">${priceHtml}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          `;
+          productsContainer.innerHTML += cardHtml;
+        });
+        updatePaginationUI();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updatePaginationUI() {
+        const pageCount = Math.ceil(filteredProductsData.length / itemsPerPage);
+        paginationControls.innerHTML = ''; 
+
+        if (pageCount <= 1) return; 
+
+        const prevLi = document.createElement('li');
+        prevLi.classList.add('page-item');
+        if (currentPage === 1) prevLi.classList.add('disabled');
+        const prevA = document.createElement('a');
+        prevA.classList.add('page-link');
+        prevA.href = '#';
+        prevA.textContent = 'Előző';
+        prevA.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentPage > 1) displayPage(currentPage - 1);
+        });
+        prevLi.appendChild(prevA);
+        paginationControls.appendChild(prevLi);
+
+        for (let i = 1; i <= pageCount; i++) {
+            const li = document.createElement('li');
+            li.classList.add('page-item');
+            if (i === currentPage) li.classList.add('active');
+            const a = document.createElement('a');
+            a.classList.add('page-link');
+            a.href = '#';
+            a.textContent = i;
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                displayPage(i);
+            });
+            li.appendChild(a);
+            paginationControls.appendChild(li);
+        }
+
+        const nextLi = document.createElement('li');
+        nextLi.classList.add('page-item');
+        if (currentPage === pageCount) nextLi.classList.add('disabled');
+        const nextA = document.createElement('a');
+        nextA.classList.add('page-link');
+        nextA.href = '#';
+        nextA.textContent = 'Következő';
+        nextA.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentPage < pageCount) displayPage(currentPage + 1);
+        });
+        nextLi.appendChild(nextA);
+        paginationControls.appendChild(nextLi);
+      }
+
+      function setupCategoryFilters() {
+        const filtersContainer = document.getElementById('category-filters');
+        if (!filtersContainer) return;
+        
+        const categories = ['Minden', ...new Set(allProductsData.map(p => p.Kategoria).filter(p => p && p.trim() !== ''))];
+
+        filtersContainer.innerHTML = categories.map(category => {
+            const isSpecial = category === "Box-ok, kóstolók";
+            const specialClass = isSpecial ? 'btn-animated-border' : '';
+            return `<button class="btn btn-outline-primary m-1 filter-btn ${specialClass}" data-category="${category}">${category}</button>`
+        }).join('');
+
+        const filterButtons = filtersContainer.querySelectorAll('.filter-btn');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const selectedCategory = e.target.dataset.category;
+
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+
+                if (selectedCategory === 'Minden') {
+                    filteredProductsData = [...allProductsData];
+                } else {
+                    filteredProductsData = allProductsData.filter(p => p.Kategoria === selectedCategory);
+                }
+                displayPage(1);
+            });
+        });
+        
+        if (filterButtons.length > 0) {
+            filterButtons[0].classList.add('active');
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        if (!productsContainer || !paginationControls) {
+          console.error('products.html: Products container or pagination controls not found!');
+          return;
+        }
+
+        fetch('products.csv')
+          .then(response => {
+            if (!response.ok) {
+              throw new Error(`Network response was not ok for products.csv: ${response.statusText}`);
+            }
+            return response.text();
+          })
+          .then(csvText => {
+            let parsedProducts = [];
+            if (csvText.trim() !== "") {
+                parsedProducts = parseCSV(csvText);
+            }
+            
+            allProductsData = parsedProducts;
+            allProductsData.sort((a, b) => a.nev.localeCompare(b.nev, 'hu-HU'));
+            
+            filteredProductsData = [...allProductsData];
+
+            if (allProductsData.length === 0) {
+                 productsContainer.innerHTML = '<div class="col-12"><p class="text-center text-muted">Jelenleg nincsenek megjeleníthető termékek.</p></div>';
+                 paginationControls.innerHTML = ''; 
+                 return;
+            }
+            
+            setupCategoryFilters();
+            displayPage(1); 
+          })
+          .catch(error => {
+            console.error('products.html: Error fetching or parsing products.csv:', error);
+            productsContainer.innerHTML = `<div class="col-12"><p class="text-center text-danger">Hiba történt a termékek betöltése közben: ${error.message}.</p></div>`;
+          });
+      });
+    </script>
+</body>
+</html>
